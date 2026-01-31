@@ -10,12 +10,15 @@
     Spring will create an instance of the org.service.Java class.
     You can then get this instance from the Spring container by asking for "javaCourse".
     -->
-    <bean id="javaCourse" class="org.service.Java">
+  <bean id="emp1" class="org.service.Employee">
+      <constructor-arg name="firstName" value="praneeth"/>
+      <constructor-arg name="lastName" value="Madiga"/>
 
-    </bean>
-    <bean id="reactCourse" class="org.service.React"/>
-    <bean id="telusuko" class="org.service.Telusuko">
-        <property name="course" ref="javaCourse"/>
+  </bean>
+    <bean id="emp2" class="org.service.Employee" primary="true" autowire="byType" >
+        <constructor-arg name="lastName" value="raj"/>
+        <constructor-arg name="firstName" value="ramesh"/>
+
     </bean>
 
 
