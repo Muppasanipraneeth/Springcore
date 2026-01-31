@@ -1,6 +1,5 @@
 package org.Main;
 
-import org.service.Telusuko;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
@@ -8,11 +7,12 @@ public class Main {
     public static void main(String[] args) {
         //Bean Factory
         // ApplicationContext
-        ApplicationContext context = new ClassPathXmlApplicationContext("applicationConfig.xml");
-        Telusuko t = context.getBean("telusuko", Telusuko.class); // Get bean by name and type
-        t.teach(231); // Call the 'teach' method on Telusuko
+        ApplicationContext container = new ClassPathXmlApplicationContext("applicationConfig.xml");
 
-        // Close the context to release resources
-        ((ClassPathXmlApplicationContext)context).close();
+        System.out.println("Spring context initialized successfully using Java configuration.");
+
+        // You can now get your beans like this:
+        // Doa doa = container.getBean("doa", Doa.class);
+        // doa.Doa(); // Note: Method names should start with a lowercase letter by convention
     }
 }

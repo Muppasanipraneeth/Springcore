@@ -1,22 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-       xsi:schemaLocation="
-           http://www.springframework.org/schema/beans 
-           http://www.springframework.org/schema/beans/spring-beans.xsd">
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+		https://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context
+		https://www.springframework.org/schema/context/spring-context.xsd">
 
-    <!-- 
-    This defines a "bean" named "javaCourse".
-    Spring will create an instance of the org.service.Java class.
-    You can then get this instance from the Spring container by asking for "javaCourse".
-    -->
-    <bean id="javaCourse" class="org.service.Java">
-
-    </bean>
-    <bean id="reactCourse" class="org.service.React"/>
-    <bean id="telusuko" class="org.service.Telusuko">
-        <property name="course" ref="javaCourse"/>
-    </bean>
-
+    <context:component-scan base-package="org.Doa,org.serviceLayer,org.web"/>
 
 </beans>
