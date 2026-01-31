@@ -1,6 +1,6 @@
 package org.Main;
 
-import org.service.Telusuko;
+import org.Services.Employee;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
@@ -8,11 +8,14 @@ public class Main {
     public static void main(String[] args) {
         //Bean Factory
         // ApplicationContext
-        ClassPathXmlApplicationContext context = new ClassPathXmlApplicationContext("applicationConfig.xml");
-        Telusuko t = context.getBean("telusuko", Telusuko.class); // Get bean by name and type
-        t.teach(231); // Call the 'teach' method on Telusuko
+        ApplicationContext context = new ClassPathXmlApplicationContext("applicationConfig.xml");
+        Employee employee1 = context.getBean("employee", Employee.class);
 
-        // Close the context to release resources
-        context.close();
+        System.out.println( employee1);
+        System.out.println(employee1.getEmployeeStatus());
+        Employee employee2 = context.getBean("employee1", Employee.class);
+
+        System.out.println(employee2);
+        System.out.println(employee2.getEmployeeStatus());
     }
 }

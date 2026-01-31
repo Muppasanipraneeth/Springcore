@@ -2,21 +2,30 @@
 <beans xmlns="http://www.springframework.org/schema/beans"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="
-           http://www.springframework.org/schema/beans 
+           http://www.springframework.org/schema/beans
            http://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <!-- 
+    <!--
     This defines a "bean" named "javaCourse".
     Spring will create an instance of the org.service.Java class.
     You can then get this instance from the Spring container by asking for "javaCourse".
     -->
-    <bean id="javaCourse" class="org.service.Java">
+    <bean id="employee" class="org.Services.Employee">
+        <constructor-arg value="praneeth"/>
+        <constructor-arg value="28"/>
+        <constructor-arg value="2348162"/>
+        <constructor-arg value="1"/>
+        <constructor-arg value="kurnool City"/>
+    </bean>
+    <bean id="employee1" class="org.Services.Employee">
+        <constructor-arg name="name" value="praneeth"/>
+        <constructor-arg name="age" value="28"/>
+        <constructor-arg name="salary" value="2348162"/>
+        <constructor-arg name="id" value="1"/>
+        <constructor-arg name="city" value="kurnool City"/>
+    </bean>
 
-    </bean>
-    <bean id="reactCourse" class="org.service.React"/>
-    <bean id="telusuko" class="org.service.Telusuko">
-        <property name="course" ref="javaCourse"/>
-    </bean>
+
 
 
 </beans>
